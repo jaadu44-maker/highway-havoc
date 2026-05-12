@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Highway Havoc: Outlaw Riders — MVP</title>
+<link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="640"></canvas>
+
+    <div id="hud">
+      <div class="hud-row top">
+        <div class="hud-card">
+          <div class="hud-label">HEALTH</div>
+          <div class="bar"><div id="hpFill" class="bar-fill hp"></div></div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">SPEED</div>
+          <div id="speed" class="hud-value">0 <span class="unit">MPH</span></div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">POSITION</div>
+          <div id="position" class="hud-value">--/6</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">DISTANCE</div>
+          <div class="bar"><div id="distFill" class="bar-fill dist"></div></div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">NITRO · HOLD ⇧</div>
+          <div class="bar"><div id="nitroFill" class="bar-fill nitro"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-row bottom">
+        <canvas id="minimap" width="180" height="60"></canvas>
+        <div class="hud-tip" id="tip">WASD drive · ⇧ nitro · J/L punch · K kick · P pause</div>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay show">
+      <div class="overlay-card">
+        <div class="brand">
+          <div class="brand-mark">HH</div>
+          <div class="brand-text">
+            <div class="brand-title">HIGHWAY HAVOC</div>
+            <div class="brand-sub">OUTLAW RIDERS · MVP VERTICAL SLICE</div>
+          </div>
+        </div>
+        <h1 id="overlayTitle">PRE-RACE</h1>
+        <p id="overlayBody">Five outlaws ahead. Civilian traffic in your lane. First past the finish line wins — but the road eats anyone who plays it clean.</p>
+        <div class="controls-grid">
+          <div><span class="key">W</span><span>Throttle</span></div>
+          <div><span class="key">S</span><span>Brake</span></div>
+          <div><span class="key">A</span><span>Steer L</span></div>
+          <div><span class="key">D</span><span>Steer R</span></div>
+          <div><span class="key">⇧</span><span>Nitro boost</span></div>
+          <div><span class="key">J</span><span>Punch L</span></div>
+          <div><span class="key">L</span><span>Punch R</span></div>
+          <div><span class="key">K</span><span>Kick back</span></div>
+        </div>
+        <p style="font-size: 12px; color: var(--ink-2); margin: -8px 0 18px; letter-spacing: 0.04em;">
+          Earn nitro by knocking riders off bikes and threading near-misses through traffic. Hold ⇧ to boost — the world goes briefly slow-mo on every takedown.
+        </p>
+        <button id="startBtn" class="cta">START RACE</button>
+        <div class="footnote">Built as a playable MVP of the design brief — single road, one bike, 5 AI riders, combat, traffic, health, finish line.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
